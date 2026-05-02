@@ -1,0 +1,21 @@
+{
+  "name": "project-task-rbac-app",
+  "version": "1.0.0",
+  "description": "Project management web app with authentication, REST APIs, SQLite database, and role-based access control.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "project-management",
+    "tasks",
+    "rbac",
+    "sqlite",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}

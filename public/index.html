@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ProjectHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main id="authView" class="auth-shell">
+      <section class="auth-panel">
+        <div>
+          <p class="eyebrow">ProjectHub</p>
+          <h1>Projects, tasks, and progress in one workspace.</h1>
+          <p class="muted">The first account becomes Admin. New accounts join as Members.</p>
+        </div>
+
+        <div class="auth-card">
+          <div class="tabs" role="tablist">
+            <button id="loginTab" class="tab active" type="button">Login</button>
+            <button id="signupTab" class="tab" type="button">Signup</button>
+          </div>
+          <form id="authForm" class="stack" novalidate>
+            <label id="nameField" class="field hidden">
+              <span>Name</span>
+              <input name="name" autocomplete="name">
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input name="password" type="password" autocomplete="current-password" minlength="8" required>
+            </label>
+            <button class="primary" type="submit">Continue</button>
+            <p id="authMessage" class="message"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <main id="appView" class="app hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ProjectHub</p>
+          <h1>Team dashboard</h1>
+        </div>
+        <div class="user-box">
+          <span id="currentUser"></span>
+          <button id="logoutBtn" class="ghost" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="Dashboard metrics">
+        <article>
+  <span class="metric-label">
+  <span class="metric-icon">📁</span>
+  Projects
+</span>
+  <strong id="metricProjects">0</strong>
+</article>
+
+<article>
+  <span class="metric-label">
+  <span class="metric-icon">📋</span>
+  Tasks
+</span>
+  <strong id="metricTasks">0</strong>
+</article>
+
+<article>
+  <span class="metric-label">
+  <span class="metric-icon">👤</span>
+  Assigned to me
+</span>
+  <strong id="metricMine">0</strong>
+</article>
+
+<article class="danger">
+  <span class="metric-label">
+  <span class="metric-icon">🚩</span>
+  Overdue
+</span>
+  <strong id="metricOverdue">0</strong>
+</article>
+      </section>
+
+      <section class="workspace">
+        <aside class="sidebar">
+          <div class="section-head">
+            <h2>Projects</h2>
+          </div>
+          <form id="projectForm" class="stack admin-only">
+            <input name="name" placeholder="Project name" required>
+            <textarea name="description" placeholder="Short description"></textarea>
+            <button class="primary" type="submit">Create project</button>
+          </form>
+          <div id="projectsList" class="list"></div>
+        </aside>
+
+        <section class="main-panel">
+          <div class="section-head">
+            <h2>Tasks</h2>
+            <div class="status-filter">
+              <button class="chip active" data-filter="all" type="button">All</button>
+              <button class="chip" data-filter="todo" type="button">To do</button>
+              <button class="chip" data-filter="in_progress" type="button">Doing</button>
+              <button class="chip" data-filter="done" type="button">Done</button>
+            </div>
+          </div>
+
+          <form id="taskForm" class="task-form admin-only">
+            <input name="title" placeholder="Task title" required>
+            <select name="projectId" required></select>
+            <select name="assignedTo">
+              <option value="">Unassigned</option>
+            </select>
+            <input name="dueDate" type="date">
+            <textarea name="description" placeholder="Task details"></textarea>
+            <button class="primary" type="submit">Create task</button>
+          </form>
+
+          <div id="tasksList" class="task-grid"></div>
+        </section>
+
+        <aside class="sidebar admin-only">
+          <div class="section-head">
+            <h2>Team</h2>
+          </div>
+          <div id="usersList" class="list"></div>
+          <form id="memberForm" class="stack">
+            <select name="projectId" required></select>
+            <select name="userId" required></select>
+            <button class="secondary" type="submit">Add to project</button>
+          </form>
+        </aside>
+      </section>
+      <p id="appMessage" class="message"></p>
+    </main>
+
+    <footer class="site-footer">Made by Rakshit</footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
