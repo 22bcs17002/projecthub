@@ -153,7 +153,7 @@ Tables used:
 INSTALLATION (LOCAL SETUP)
 
 Step 1: Clone repository
-git clone https://github.com/22bcs117002/projecthub.git
+git clone https://github.com/22bcs17002/projecthub.git
 cd projecthub
 
 Step 2: Install dependencies
